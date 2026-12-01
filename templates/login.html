@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Login Admin{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-md py-6">
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 sm:p-8">
+      <div class="mb-6 space-y-1">
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-700">Akses Terbatas</p>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Login Admin</h1>
+        <p class="text-sm text-slate-500">Masuk untuk mengelola data proyek di portofolio.</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('login', next=request.args.get('next')) }}" class="space-y-4">
+        <div>
+          <label for="username" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Username
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            autofocus
+            autocomplete="username"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Masukkan username"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Masukkan password"
+          />
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <a href="{{ url_for('index') }}" class="text-sm text-slate-500 hover:text-sky-700">
+            &larr; Kembali
+          </a>
+          <button
+            type="submit"
+            class="rounded-lg bg-sky-600 px-5 py-2 text-sm font-medium text-white hover:bg-sky-700 transition-colors"
+          >
+            Masuk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

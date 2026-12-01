@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Portofolio &amp; CV — Nama Kamu{% endblock %}
+
+{% block content %}
+  <!-- HERO + FOTO PROFIL -->
+  <section class="border-b border-sky-100 pb-10">
+    <div class="flex flex-col-reverse items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
+      <div class="max-w-xl space-y-4">
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-700">
+          Profil &amp; Ringkasan Singkat
+        </p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <!-- GANTI NAMA KAMU DI SINI -->
+          Nama Lengkap Kamu
+        </h1>
+        <p class="text-base leading-relaxed text-slate-600">
+          <!-- GANTI DESKRIPSI DIRI / RINGKASAN CV SESUAI GAYAMU SENDIRI -->
+          Tulis perkenalan singkat kamu di sini—misalnya jurusan/latar belakang, fokus utama saat ini, dan hal yang sedang kamu kerjakan atau pelajari.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-sm">
+          <a href="#cv" class="rounded-md bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700 transition-colors">
+            Lihat CV
+          </a>
+          <a href="#proyek" class="rounded-md border border-sky-200 bg-white px-4 py-2 font-medium text-sky-700 hover:bg-sky-50 transition-colors">
+            Daftar Proyek
+          </a>
+          <!-- GANTI LINK KONTAK / EMAIL / GITHUB DI SINI -->
+          <a href="mailto:emailkamu@example.com" class="px-2 py-2 text-slate-600 underline decoration-sky-300 underline-offset-4 hover:text-sky-700">
+            emailkamu@example.com
+          </a>
+        </div>
+      </div>
+
+      <!-- SLOT FOTO PROFIL: taruh file foto di static/images/profile.jpg -->
+      <div class="shrink-0">
+        <div class="h-36 w-36 overflow-hidden rounded-2xl border-2 border-sky-200 bg-sky-50 sm:h-44 sm:w-44">
+          <img
+            src="{{ url_for('static', filename='images/profile.jpg') }}"
+            alt="Foto profil"
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Placeholder muncul otomatis kalau file foto belum ditaruh -->
+          <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center text-xs text-sky-700">
+            <span class="font-mono font-medium">Foto Profil</span>
+            <span class="mt-1 text-[11px] text-sky-600">static/images/profile.jpg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN CV (EDIT LANGSUNG ISI TEKSNYA SESUAI KEBUTUHAN) -->
+  <section id="cv" class="border-b border-sky-100 py-10 space-y-8">
+    <div class="flex items-baseline justify-between border-b border-slate-100 pb-3">
+      <h2 class="text-xl font-semibold text-slate-900">Curriculum Vitae</h2>
+      <span class="font-mono text-xs text-sky-700">Ringkasan Profil</span>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      <!-- KOLOM KIRI: PENDIDIKAN & KONTAK/INFO -->
+      <div class="space-y-6 md:col-span-1">
+        <div class="rounded-xl border border-sky-100 bg-sky-50/50 p-4 space-y-2">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-sky-800">Info Singkat</h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li><span class="text-slate-400">Lokasi:</span> Kota / Daerah Kamu</li>
+            <li><span class="text-slate-400">Status:</span> Mahasiswa / Pekerjaan</li>
+            <li><span class="text-slate-400">Fokus:</span> Web / Data / Lainnya</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Pendidikan</h3>
+          <div class="border-l-2 border-sky-300 pl-3.5 space-y-1">
+            <p class="text-sm font-semibold text-slate-900">Nama Universitas / Sekolah</p>
+            <p class="text-xs text-slate-600">Program Studi / Jurusan</p>
+            <p class="font-mono text-xs text-sky-700">2025 – Sekarang</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Keahlian / Tools</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <!-- EDIT / TAMBAH / HAPUS TAG KEAHLIAN SESUAI PUNYAMU -->
+            <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">Python</span>
+            <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">Flask</span>
+            <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">SQL / Supabase</span>
+            <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: PENGALAMAN / ORGANISASI / AKTIVITAS -->
+      <div class="space-y-5 md:col-span-2">
+        <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Pengalaman &amp; Aktivitas</h3>
+
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-200 transition-colors">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-base font-semibold text-slate-900">Peran / Posisi / Kegiatan 1</h4>
+            <span class="font-mono text-xs text-sky-700">2026</span>
+          </div>
+          <p class="text-xs font-medium text-slate-500">Nama Organisasi / Tempat / Proyek</p>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Tulis deskripsi singkat tugas, tanggung jawab, atau hal yang kamu kerjakan di bagian ini.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-200 transition-colors">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 class="text-base font-semibold text-slate-900">Peran / Posisi / Kegiatan 2</h4>
+            <span class="font-mono text-xs text-sky-700">2025 – 2026</span>
+          </div>
+          <p class="text-xs font-medium text-slate-500">Nama Organisasi / Tempat / Proyek</p>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Tulis catatan pengalaman lainnya di sini—bisa berupa kepanitiaan, freelance, magang, atau latihan mandiri.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR PROYEK DARI DATABASE -->
+  <section id="proyek" class="pt-10 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Proyek</h2>
+        <p class="text-sm text-slate-500">Catatan proyek yang tersimpan di database.</p>
+      </div>
+      {% if session.get("is_admin") %}
+        <a href="{{ url_for('create') }}" class="rounded-md bg-sky-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-sky-700 transition-colors">
+          + Tambah Proyek
+        </a>
+      {% endif %}
+    </div>
+
+    {% if projects %}
+      <div class="divide-y divide-sky-100 rounded-xl border border-sky-100 bg-white">
+        {% for project in projects %}
+          <article class="p-5 hover:bg-sky-50/30 transition-colors">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div class="space-y-2">
+                <h3 class="text-base font-semibold text-slate-900">{{ project.title }}</h3>
+                {% if project.description %}
+                  <p class="text-sm leading-relaxed text-slate-600">{{ project.description }}</p>
+                {% endif %}
+                {% if project.tech_stack %}
+                  <p class="font-mono text-xs text-sky-700">{{ project.tech_stack }}</p>
+                {% endif %}
+                <div class="flex flex-wrap gap-4 pt-1 text-xs">
+                  {% if project.demo_url %}
+                    <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline decoration-sky-300 underline-offset-4 hover:text-sky-900">
+                      Demo
+                    </a>
+                  {% endif %}
+                  {% if project.repo_url %}
+                    <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-900">
+                      Repository
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+
+              {% if session.get("is_admin") %}
+                <div class="flex shrink-0 items-center gap-2 text-xs">
+                  <a href="{{ url_for('edit', project_id=project.id) }}" class="rounded border border-sky-200 bg-sky-50 px-2.5 py-1 font-medium text-sky-800 hover:bg-sky-100">
+                    Edit
+                  </a>
+                  <form action="{{ url_for('delete', project_id=project.id) }}" method="POST" onsubmit="return confirm('Hapus proyek ini?');" class="inline">
+                    <button type="submit" class="rounded border border-rose-200 bg-rose-50 px-2.5 py-1 font-medium text-rose-700 hover:bg-rose-100">
+                      Hapus
+                    </button>
+                  </form>
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-8 text-center text-sm text-slate-500">
+        Belum ada proyek yang ditampilkan.
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

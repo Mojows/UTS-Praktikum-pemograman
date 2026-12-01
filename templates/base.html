@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Portofolio & CV{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+  <header class="sticky top-0 z-30 border-b border-sky-100 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <a href="{{ url_for('index') }}" class="flex items-center gap-2.5 text-slate-900 hover:text-sky-700 transition-colors">
+        <span class="h-2.5 w-2.5 rounded-full bg-sky-500"></span>
+        <span class="font-semibold tracking-tight">{% block brand_name %}Nama Kamu{% endblock %}</span>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 text-sm">
+        <a href="{{ url_for('index') }}#cv" class="rounded-md px-3 py-1.5 text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition-colors">
+          CV
+        </a>
+        <a href="{{ url_for('index') }}#proyek" class="rounded-md px-3 py-1.5 text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition-colors">
+          Proyek
+        </a>
+
+        {% if session.get("is_admin") %}
+          <a href="{{ url_for('create') }}" class="rounded-md bg-sky-600 px-3 py-1.5 font-medium text-white hover:bg-sky-700 transition-colors">
+            + Tambah Proyek
+          </a>
+          <a href="{{ url_for('change_password') }}" class="rounded-md border border-sky-200 bg-sky-50 px-3 py-1.5 text-sky-800 hover:bg-sky-100 transition-colors">
+            Ganti Password
+          </a>
+          <form action="{{ url_for('logout') }}" method="POST" class="inline">
+            <button type="submit" class="rounded-md border border-slate-200 px-3 py-1.5 text-slate-600 hover:border-slate-300 hover:text-slate-900 transition-colors">
+              Logout
+            </button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="rounded-md border border-sky-200 px-3 py-1.5 font-medium text-sky-700 hover:bg-sky-50 transition-colors">
+            Login Admin
+          </a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 py-10">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-8 space-y-2.5">
+          {% for category, message in messages %}
+            <div class="rounded-lg border px-4 py-3 text-sm {% if category == 'error' %}border-rose-200 bg-rose-50 text-rose-800{% else %}border-sky-200 bg-sky-50 text-sky-900{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t border-sky-100 bg-sky-50/40">
+    <div class="mx-auto flex max-w-4xl flex-col justify-between gap-2 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <span>{% block footer_left %}Dibuat dengan Flask &amp; Tailwind CSS — Putih &amp; Skyblue{% endblock %}</span>
+      <span class="font-mono text-sky-700">{% block footer_right %}Yogyakarta, Indonesia{% endblock %}</span>
+    </div>
+  </footer>
+</body>
+</html>
