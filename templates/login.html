@@ -3,6 +3,7 @@
 {% block title %}Login Admin{% endblock %}
 
 {% block content %}
+  <!-- Kartu halaman login admin. -->
   <div class="mx-auto max-w-md py-6">
     <div class="rounded-2xl border border-sky-100 bg-white p-6 sm:p-8">
       <div class="mb-6 space-y-1">
@@ -11,7 +12,9 @@
         <p class="text-sm text-slate-500">Masuk untuk mengelola data proyek di portofolio.</p>
       </div>
 
+      <!-- Formulir autentikasi admin. -->
       <form method="POST" action="{{ url_for('login', next=request.args.get('next')) }}" class="space-y-4">
+        <!-- Isian username admin. -->
         <div>
           <label for="username" class="mb-1.5 block text-sm font-medium text-slate-700">
             Username
@@ -28,6 +31,7 @@
           />
         </div>
 
+        <!-- Isian password admin. -->
         <div>
           <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">
             Password
@@ -43,6 +47,7 @@
           />
         </div>
 
+        <!-- Tautan kembali ke halaman utama dan tombol kirim login. -->
         <div class="flex items-center justify-between pt-2">
           <a href="{{ url_for('index') }}" class="text-sm text-slate-500 hover:text-sky-700">
             &larr; Kembali

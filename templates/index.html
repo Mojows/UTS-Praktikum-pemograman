@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Portofolio &amp; CV — Nama Kamu{% endblock %}
+{% block title %}Portofolio &amp; CV — Ardhiant Radityo Atmodjo{% endblock %}
 
 {% block content %}
-  <!-- HERO + FOTO PROFIL -->
+  <!-- Bagian pembuka berisi profil, ringkasan, tautan, dan foto. -->
   <section class="border-b border-sky-100 pb-10">
     <div class="flex flex-col-reverse items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
       <div class="max-w-xl space-y-4">
@@ -11,12 +11,10 @@
           Profil &amp; Ringkasan Singkat
         </p>
         <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          <!-- GANTI NAMA KAMU DI SINI -->
-          Nama Lengkap Kamu
+          Ardhiant Radityo Atmodjo
         </h1>
         <p class="text-base leading-relaxed text-slate-600">
-          <!-- GANTI DESKRIPSI DIRI / RINGKASAN CV SESUAI GAYAMU SENDIRI -->
-          Tulis perkenalan singkat kamu di sini—misalnya jurusan/latar belakang, fokus utama saat ini, dan hal yang sedang kamu kerjakan atau pelajari.
+          Mahasiswa Informatika dengan ketertarikan kuat di pengembangan web dan analisis pasar. Di luar kuliah, saya aktif mengelola bisnis jual beli perangkat Apple mulai dari riset harga pasar sampai memastikan kualitas barang ke pembeli. Berbekal kebiasaan disiplin dan manajemen waktu dari pendidikan di asrama (plus kemampuan bahasa Turki dan hafalan Al-Qur'an), saya siap berkolaborasi dalam tim maupun bergerak mandiri untuk bantu proyek berjalan efektif.
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1 text-sm">
           <a href="#cv" class="rounded-md bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700 transition-colors">
@@ -25,33 +23,37 @@
           <a href="#proyek" class="rounded-md border border-sky-200 bg-white px-4 py-2 font-medium text-sky-700 hover:bg-sky-50 transition-colors">
             Daftar Proyek
           </a>
-          <!-- GANTI LINK KONTAK / EMAIL / GITHUB DI SINI -->
-          <a href="mailto:emailkamu@example.com" class="px-2 py-2 text-slate-600 underline decoration-sky-300 underline-offset-4 hover:text-sky-700">
-            emailkamu@example.com
+          <span class="text-slate-400">|</span>
+          <span class="text-slate-400">Hubungi:</span>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=ardhiant.r.a@gmail.com&su=JUDUL_EMAIL&body=ISI_TEMPLATE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-2 py-2 text-slate-600 underline decoration-sky-300 underline-offset-4 hover:text-sky-700"
+          >
+            ardhiant.r.a@gmail.com
           </a>
         </div>
       </div>
 
-      <!-- SLOT FOTO PROFIL: taruh file foto di static/images/profile.jpg -->
       <div class="shrink-0">
-        <div class="h-36 w-36 overflow-hidden rounded-2xl border-2 border-sky-200 bg-sky-50 sm:h-44 sm:w-44">
+        <div class="h-44 w-44 overflow-hidden rounded-2xl border-2 border-sky-200 bg-sky-50 sm:h-52 sm:w-52 md:h-60 md:w-60">
           <img
             src="{{ url_for('static', filename='images/profile.jpg') }}"
             alt="Foto profil"
-            class="h-full w-full object-cover"
+            class="h-full w-full object-cover object-center"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <!-- Placeholder muncul otomatis kalau file foto belum ditaruh -->
+
           <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center text-xs text-sky-700">
             <span class="font-mono font-medium">Foto Profil</span>
             <span class="mt-1 text-[11px] text-sky-600">static/images/profile.jpg</span>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
-  <!-- BAGIAN CV (EDIT LANGSUNG ISI TEKSNYA SESUAI KEBUTUHAN) -->
+  <!-- Ringkasan CV dengan informasi, pendidikan, keahlian, dan pengalaman. -->
   <section id="cv" class="border-b border-sky-100 py-10 space-y-8">
     <div class="flex items-baseline justify-between border-b border-slate-100 pb-3">
       <h2 class="text-xl font-semibold text-slate-900">Curriculum Vitae</h2>
@@ -59,30 +61,66 @@
     </div>
 
     <div class="grid gap-8 md:grid-cols-3">
-      <!-- KOLOM KIRI: PENDIDIKAN & KONTAK/INFO -->
+      <!-- Kolom kiri: informasi singkat, riwayat pendidikan, dan keahlian. -->
       <div class="space-y-6 md:col-span-1">
         <div class="rounded-xl border border-sky-100 bg-sky-50/50 p-4 space-y-2">
           <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-sky-800">Info Singkat</h3>
           <ul class="space-y-1.5 text-sm text-slate-700">
-            <li><span class="text-slate-400">Lokasi:</span> Kota / Daerah Kamu</li>
-            <li><span class="text-slate-400">Status:</span> Mahasiswa / Pekerjaan</li>
-            <li><span class="text-slate-400">Fokus:</span> Web / Data / Lainnya</li>
+            <li><span class="text-slate-400">Lokasi:</span> Yogyakarta</li>
+            <li><span class="text-slate-400">Status:</span> Mahasiswa</li>
+            <li><span class="text-slate-400">Fokus:</span> Web Development and Business Intelligence</li>
           </ul>
         </div>
 
+        <!-- Riwayat pendidikan dimuat dari Supabase dan dapat dikelola admin. -->
         <div class="space-y-3">
-          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Pendidikan</h3>
-          <div class="border-l-2 border-sky-300 pl-3.5 space-y-1">
-            <p class="text-sm font-semibold text-slate-900">Nama Universitas / Sekolah</p>
-            <p class="text-xs text-slate-600">Program Studi / Jurusan</p>
-            <p class="font-mono text-xs text-sky-700">2025 – Sekarang</p>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Pendidikan</h3>
+            {% if session.get("is_admin") %}
+              <a href="{{ url_for('create_edu') }}" class="rounded bg-sky-600 px-2 py-0.5 text-xs font-medium text-white hover:bg-sky-700 transition-colors">
+                + Tambah
+              </a>
+            {% endif %}
           </div>
+
+          {% if educations %}
+            <div class="space-y-4">
+              {% for edu in educations %}
+                <div class="border-l-2 border-sky-300 pl-3.5 space-y-1">
+                  <p class="text-sm font-semibold text-slate-900">{{ edu.institution }}</p>
+                  {% if edu.degree_or_major %}
+                    <p class="text-xs text-slate-600">{{ edu.degree_or_major }}</p>
+                  {% endif %}
+                  {% if edu.period %}
+                    <p class="font-mono text-xs text-sky-700">{{ edu.period }}</p>
+                  {% endif %}
+                  {% if edu.notes %}
+                    <p class="text-xs leading-relaxed text-slate-500">{{ edu.notes }}</p>
+                  {% endif %}
+
+                  {% if session.get("is_admin") %}
+                    <div class="flex items-center gap-2 pt-1.5 text-xs">
+                      <a href="{{ url_for('edit_edu', edu_id=edu.id) }}" class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-medium text-sky-800 hover:bg-sky-100">
+                        Edit
+                      </a>
+                      <form action="{{ url_for('delete_edu', edu_id=edu.id) }}" method="POST" onsubmit="return confirm('Hapus data pendidikan ini?');" class="inline">
+                        <button type="submit" class="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 font-medium text-rose-700 hover:bg-rose-100">
+                          Hapus
+                        </button>
+                      </form>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-xs text-slate-400">Belum ada data pendidikan.</p>
+          {% endif %}
         </div>
 
         <div class="space-y-3">
           <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Keahlian / Tools</h3>
           <div class="flex flex-wrap gap-1.5">
-            <!-- EDIT / TAMBAH / HAPUS TAG KEAHLIAN SESUAI PUNYAMU -->
             <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">Python</span>
             <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">Flask</span>
             <span class="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800">SQL / Supabase</span>
@@ -91,36 +129,61 @@
         </div>
       </div>
 
-      <!-- KOLOM KANAN: PENGALAMAN / ORGANISASI / AKTIVITAS -->
-      <div class="space-y-5 md:col-span-2">
-        <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">Pengalaman &amp; Aktivitas</h3>
-
-        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-200 transition-colors">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-base font-semibold text-slate-900">Peran / Posisi / Kegiatan 1</h4>
-            <span class="font-mono text-xs text-sky-700">2026</span>
-          </div>
-          <p class="text-xs font-medium text-slate-500">Nama Organisasi / Tempat / Proyek</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Tulis deskripsi singkat tugas, tanggung jawab, atau hal yang kamu kerjakan di bagian ini.
-          </p>
+      <!-- Pengalaman, organisasi, dan aktivitas yang dimuat dari Supabase. -->
+      <div class="space-y-4 md:col-span-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500">
+            Pengalaman &amp; Aktivitas
+          </h3>
+          {% if session.get("is_admin") %}
+            <a href="{{ url_for('create_exp') }}" class="rounded-md bg-sky-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-sky-700 transition-colors">
+              + Tambah
+            </a>
+          {% endif %}
         </div>
 
-        <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-200 transition-colors">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-base font-semibold text-slate-900">Peran / Posisi / Kegiatan 2</h4>
-            <span class="font-mono text-xs text-sky-700">2025 – 2026</span>
+        {% if experiences %}
+          <div class="space-y-4">
+            {% for exp in experiences %}
+              <div class="rounded-xl border border-slate-200 p-4 hover:border-sky-200 transition-colors">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="text-base font-semibold text-slate-900">{{ exp.role }}</h4>
+                  {% if exp.period %}
+                    <span class="font-mono text-xs text-sky-700">{{ exp.period }}</span>
+                  {% endif %}
+                </div>
+                {% if exp.organization %}
+                  <p class="text-xs font-medium text-slate-500">{{ exp.organization }}</p>
+                {% endif %}
+                {% if exp.description %}
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{{ exp.description }}</p>
+                {% endif %}
+
+                {% if session.get("is_admin") %}
+                  <div class="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5 text-xs">
+                    <a href="{{ url_for('edit_exp', exp_id=exp.id) }}" class="rounded border border-sky-200 bg-sky-50 px-2.5 py-1 font-medium text-sky-800 hover:bg-sky-100">
+                      Edit
+                    </a>
+                    <form action="{{ url_for('delete_exp', exp_id=exp.id) }}" method="POST" onsubmit="return confirm('Hapus pengalaman ini?');" class="inline">
+                      <button type="submit" class="rounded border border-rose-200 bg-rose-50 px-2.5 py-1 font-medium text-rose-700 hover:bg-rose-100">
+                        Hapus
+                      </button>
+                    </form>
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
           </div>
-          <p class="text-xs font-medium text-slate-500">Nama Organisasi / Tempat / Proyek</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Tulis catatan pengalaman lainnya di sini—bisa berupa kepanitiaan, freelance, magang, atau latihan mandiri.
-          </p>
-        </div>
+        {% else %}
+          <div class="rounded-xl border border-dashed border-sky-200 bg-sky-50/40 p-6 text-center text-sm text-slate-500">
+            Belum ada data pengalaman.
+          </div>
+        {% endif %}
       </div>
     </div>
   </section>
 
-  <!-- DAFTAR PROYEK DARI DATABASE -->
+  <!-- Daftar proyek dari Supabase beserta tautan dan kontrol admin. -->
   <section id="proyek" class="pt-10 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'edit' %}Edit Pendidikan{% else %}Tambah Pendidikan{% endif %}{% endblock %}
+
+{% block content %}
+  <!-- Kartu formulir tambah atau edit pendidikan. -->
+  <div class="mx-auto max-w-2xl">
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 sm:p-8">
+      <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-700">CV — Pendidikan</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+            {% if mode == 'edit' %}Edit Pendidikan{% else %}Tambah Pendidikan{% endif %}
+          </h1>
+        </div>
+        <a href="{{ url_for('index') }}#cv" class="text-sm text-slate-500 hover:text-sky-700">
+          Batal
+        </a>
+      </div>
+
+      <!-- Formulir pendidikan; mode menentukan route dan label tindakan. -->
+      <form
+        method="POST"
+        action="{% if mode == 'edit' %}{{ url_for('edit_edu', edu_id=edu.id) }}{% else %}{{ url_for('create_edu') }}{% endif %}"
+        class="space-y-4"
+      >
+        <!-- Nama sekolah, pesantren, atau institusi pendidikan. -->
+        <div>
+          <label for="institution" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Universitas / Sekolah / Pesantren <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="institution"
+            name="institution"
+            type="text"
+            required
+            value="{{ form.get('institution', '') }}"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Contoh: Universitas Nahdlatul Ulama Yogyakarta"
+          />
+        </div>
+
+        <!-- Jurusan atau jenjang pendidikan dan periode belajar. -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="degree_or_major" class="mb-1.5 block text-sm font-medium text-slate-700">
+              Jurusan / Program / Jenjang
+            </label>
+            <input
+              id="degree_or_major"
+              name="degree_or_major"
+              type="text"
+              value="{{ form.get('degree_or_major', '') }}"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+              placeholder="Contoh: Informatika"
+            />
+          </div>
+
+          <!-- Catatan tambahan terkait pendidikan (opsional). -->
+          <div>
+            <label for="period" class="mb-1.5 block text-sm font-medium text-slate-700">
+              Periode
+            </label>
+            <input
+              id="period"
+              name="period"
+              type="text"
+              value="{{ form.get('period', '') }}"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-mono text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+              placeholder="Contoh: 2025 – Sekarang"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="notes" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Catatan Tambahan (Opsional)
+          </label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Opsional, misalnya fokus mata kuliah atau kegiatan akademik."
+          >{{ form.get('notes', '') }}</textarea>
+        </div>
+
+        <!-- Aksi untuk membatalkan atau menyimpan data pendidikan. -->
+        <div class="flex items-center justify-end gap-3 pt-4">
+          <a
+            href="{{ url_for('index') }}#cv"
+            class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Kembali
+          </a>
+          <button
+            type="submit"
+            class="rounded-lg bg-sky-600 px-5 py-2 text-sm font-medium text-white hover:bg-sky-700 transition-colors"
+          >
+            {% if mode == 'edit' %}Simpan Perubahan{% else %}Simpan Pendidikan{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

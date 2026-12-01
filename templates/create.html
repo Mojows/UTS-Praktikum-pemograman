@@ -3,6 +3,7 @@
 {% block title %}Tambah Proyek{% endblock %}
 
 {% block content %}
+  <!-- Kartu halaman penambahan proyek. -->
   <div class="mx-auto max-w-2xl">
     <div class="rounded-2xl border border-sky-100 bg-white p-6 sm:p-8">
       <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-slate-100 pb-4">
@@ -15,7 +16,9 @@
         </a>
       </div>
 
+      <!-- Formulir proyek baru yang dikirim ke route create. -->
       <form method="POST" action="{{ url_for('create') }}" class="space-y-4">
+        <!-- Judul wajib dan deskripsi proyek. -->
         <div>
           <label for="title" class="mb-1.5 block text-sm font-medium text-slate-700">
             Judul Proyek <span class="text-rose-500">*</span>
@@ -31,6 +34,7 @@
           />
         </div>
 
+        <!-- Teknologi yang digunakan pada proyek. -->
         <div>
           <label for="description" class="mb-1.5 block text-sm font-medium text-slate-700">
             Deskripsi
@@ -58,6 +62,7 @@
           />
         </div>
 
+        <!-- Tautan demo dan repository proyek. -->
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="demo_url" class="mb-1.5 block text-sm font-medium text-slate-700">
@@ -88,6 +93,7 @@
           </div>
         </div>
 
+        <!-- Aksi untuk membatalkan atau menyimpan proyek. -->
         <div class="flex items-center justify-end gap-3 pt-4">
           <a
             href="{{ url_for('index') }}#proyek"

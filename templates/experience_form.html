@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'edit' %}Edit Pengalaman{% else %}Tambah Pengalaman{% endif %}{% endblock %}
+
+{% block content %}
+  <!-- Kartu formulir tambah atau edit pengalaman. -->
+  <div class="mx-auto max-w-2xl">
+    <div class="rounded-2xl border border-sky-100 bg-white p-6 sm:p-8">
+      <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-700">CV — Pengalaman &amp; Aktivitas</p>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+            {% if mode == 'edit' %}Edit Pengalaman{% else %}Tambah Pengalaman{% endif %}
+          </h1>
+        </div>
+        <a href="{{ url_for('index') }}#cv" class="text-sm text-slate-500 hover:text-sky-700">
+          Batal
+        </a>
+      </div>
+
+      <!-- Formulir pengalaman; mode menentukan route dan label tindakan. -->
+      <form
+        method="POST"
+        action="{% if mode == 'edit' %}{{ url_for('edit_exp', exp_id=exp.id) }}{% else %}{{ url_for('create_exp') }}{% endif %}"
+        class="space-y-4"
+      >
+        <!-- Peran atau posisi yang menjadi judul pengalaman. -->
+        <div>
+          <label for="role" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Peran / Posisi / Aktivitas <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="role"
+            name="role"
+            type="text"
+            required
+            value="{{ form.get('role', '') }}"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Contoh: Panitia / Freelance / Anggota Komunitas"
+          />
+        </div>
+
+        <!-- Organisasi dan rentang waktu pengalaman. -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="organization" class="mb-1.5 block text-sm font-medium text-slate-700">
+              Organisasi / Tempat / Proyek
+            </label>
+            <input
+              id="organization"
+              name="organization"
+              type="text"
+              value="{{ form.get('organization', '') }}"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+              placeholder="Contoh: Kampus / Komunitas"
+            />
+          </div>
+
+          <!-- Ringkasan kegiatan atau tanggung jawab. -->
+          <div>
+            <label for="period" class="mb-1.5 block text-sm font-medium text-slate-700">
+              Periode
+            </label>
+            <input
+              id="period"
+              name="period"
+              type="text"
+              value="{{ form.get('period', '') }}"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-mono text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+              placeholder="Contoh: 2025 – 2026"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="description" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Deskripsi
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+            placeholder="Tuliskan ringkasan kegiatan atau tanggung jawab kamu."
+          >{{ form.get('description', '') }}</textarea>
+        </div>
+
+        <!-- Aksi untuk membatalkan atau menyimpan data pengalaman. -->
+        <div class="flex items-center justify-end gap-3 pt-4">
+          <a
+            href="{{ url_for('index') }}#cv"
+            class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+          >
+            Kembali
+          </a>
+          <button
+            type="submit"
+            class="rounded-lg bg-sky-600 px-5 py-2 text-sm font-medium text-white hover:bg-sky-700 transition-colors"
+          >
+            {% if mode == 'edit' %}Simpan Perubahan{% else %}Simpan Pengalaman{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

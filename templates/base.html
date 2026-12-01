@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+<!-- Pengaturan dokumen, Tailwind CSS, dan font halaman. -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,11 +23,12 @@
   </script>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+  <!-- Navigasi utama dan tautan khusus admin yang sedang login. -->
   <header class="sticky top-0 z-30 border-b border-sky-100 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-5 py-4">
       <a href="{{ url_for('index') }}" class="flex items-center gap-2.5 text-slate-900 hover:text-sky-700 transition-colors">
         <span class="h-2.5 w-2.5 rounded-full bg-sky-500"></span>
-        <span class="font-semibold tracking-tight">{% block brand_name %}Nama Kamu{% endblock %}</span>
+        <span class="font-semibold tracking-tight">{% block brand_name %}Ardhiant Radityo Atmodjo{% endblock %}</span>
       </a>
 
       <nav class="flex flex-wrap items-center gap-2 text-sm">
@@ -58,7 +60,9 @@
     </div>
   </header>
 
+  <!-- Area konten halaman dan notifikasi dari Flask. -->
   <main class="mx-auto max-w-4xl px-5 py-10">
+    <!-- Tampilkan pesan sukses atau kesalahan dari proses sebelumnya. -->
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="mb-8 space-y-2.5">
@@ -74,10 +78,30 @@
     {% block content %}{% endblock %}
   </main>
 
+  <!-- Informasi hak cipta dan tautan kontak pada bagian bawah halaman. -->
   <footer class="mt-16 border-t border-sky-100 bg-sky-50/40">
-    <div class="mx-auto flex max-w-4xl flex-col justify-between gap-2 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-      <span>{% block footer_left %}Dibuat dengan Flask &amp; Tailwind CSS — Putih &amp; Skyblue{% endblock %}</span>
-      <span class="font-mono text-sky-700">{% block footer_right %}Yogyakarta, Indonesia{% endblock %}</span>
+    <div class="mx-auto flex max-w-4xl flex-col justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <span>{% block footer_left %}&copy; 2026 Ardhiant Radityo Atmodjo{% endblock %}</span>
+      <div class="flex items-center gap-5 font-mono text-sky-700">
+        {% block footer_right %}
+          <a
+            href="https://github.com/Mojows"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-sky-900 hover:underline underline-offset-4 transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=ardhiant.r.a@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-sky-900 hover:underline underline-offset-4 transition-colors"
+          >
+            Email
+          </a>
+        {% endblock %}
+      </div>
     </div>
   </footer>
 </body>
