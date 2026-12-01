@@ -63,6 +63,7 @@ from services.supabase_service import (
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret-key-ganti-di-env")
+app.config["SESSION_PERMANENT"] = False
 
 
 # Batasi route pengelolaan agar hanya dapat diakses admin yang sudah login.
@@ -122,6 +123,7 @@ def login():
         stored_password = admin.get("password", "") if admin else ""
         if admin and stored_password and password == stored_password:
             session.clear()
+            session.permanent = False
             session["is_admin"] = True
             session["admin_user"] = admin.get("username", username)
             flash("Berhasil login sebagai admin.", "success")
@@ -136,11 +138,9 @@ def login():
 
 
 @app.route("/logout", methods=["POST"])
-@login_required
 def logout():
     """Akhiri sesi admin dan kembali ke halaman utama."""
     session.clear()
-    flash("Anda telah logout.", "success")
     return redirect(url_for("index"))
 
 

@@ -104,5 +104,14 @@
       </div>
     </div>
   </footer>
+
+  <!-- Kirim permintaan logout saat tab ditutup ketika sedang login sebagai admin. -->
+  {% if session.get("is_admin") %}
+    <script>
+      window.addEventListener("pagehide", function () {
+        navigator.sendBeacon("{{ url_for('logout') }}");
+      });
+    </script>
+  {% endif %}
 </body>
 </html>
